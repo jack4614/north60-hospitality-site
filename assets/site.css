@@ -120,12 +120,27 @@ section.first{border-top:0}
 
 /* contact */
 .contact{background:var(--ink);color:var(--paper);border-top:0}
-.contact h2{max-width:12em}
-.contact a.big{display:block;font-family:var(--display);font-weight:800;font-size:clamp(26px,5vw,56px);letter-spacing:-.02em;text-decoration:none;margin-top:36px;border-bottom:3px solid var(--amber);padding-bottom:6px;width:fit-content;max-width:100%;overflow-wrap:anywhere}
-.contact .phone{margin-top:22px;font-family:var(--display);font-weight:600;font-size:22px}
-.contact .phone a{text-decoration:none}
-.contact .area{margin-top:28px;color:#C9CCD3;max-width:32em;font-size:18px}
+.cgrid{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+.contact h2{max-width:10em}
+.contact .area{margin-top:22px;color:#C9CCD3;font-size:18px;max-width:26em}
+.contact .direct{margin-top:30px;font-family:var(--display);font-weight:600;font-size:20px;line-height:1.7}
+.contact .direct a{text-decoration:none;border-bottom:2px solid var(--amber)}
 .contact :focus-visible{outline-color:var(--amber)}
+#contact-form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#contact-form .wide{grid-column:1/-1}
+#contact-form label{display:block;font-family:var(--display);font-weight:600;font-size:15px;margin-bottom:6px}
+#contact-form input,#contact-form select,#contact-form textarea{width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--paper);border:2px solid transparent;border-radius:2px;padding:11px 13px}
+#contact-form textarea{resize:vertical;min-height:130px}
+#contact-form input:focus-visible,#contact-form select:focus-visible,#contact-form textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+#contact-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#contact-form .foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.btn.send{background:var(--amber);color:var(--ink);border-color:var(--amber);cursor:pointer;font-size:17px}
+.btn.send:hover{background:#F2B658;border-color:#F2B658}
+.btn.send:disabled{opacity:.6;cursor:wait}
+#cf-status{font-family:var(--display);font-weight:600;font-size:16px;margin:0}
+#cf-status.ok{color:#9FD0A2}#cf-status.err{color:#FFB4A6}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr;gap:40px}}
+@media(max-width:560px){#contact-form{grid-template-columns:1fr}}
 
 footer.site{padding:28px 0;background:var(--ink);color:#9CA1AC;font-family:var(--display);font-size:14px;border-top:1px solid #2C313C}
 footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}

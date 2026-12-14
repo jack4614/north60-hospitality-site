@@ -66,11 +66,22 @@
 <p class="prose" style="margin-top:20px">Once you have made changes, we can return and check what has changed. This is optional.</p>
 <div class="btns"><a class="btn solid" href="/sample-report.html">See a sample report</a><a class="btn line" href="/#contact">Ask for a quote</a></div>
 </div></section>
-<section class="contact" id="contact"><div class="wrap">
+<section class="contact" id="contact"><div class="wrap cgrid">
+<div>
 <h2>Tell us about your property.</h2>
-<a class="big" href="mailto:hello@north60hospitality.com">hello@north60hospitality.com</a>
-<p class="phone"><a href="tel:+18676891607">+1 867 689 1607</a></p>
 <p class="area">We work with independent hotels and resorts in Yukon, the Northwest Territories, British Columbia and Alberta, and elsewhere in Canada on request.</p>
+<p class="direct"><a href="mailto:hello@north60hospitality.com">hello@north60hospitality.com</a><br><a href="tel:+18676891607">+1 867 689 1607</a></p>
+</div>
+<form id="contact-form" novalidate>
+<div class="f"><label for="cf-name">Your name</label><input id="cf-name" name="name" autocomplete="name" required></div>
+<div class="f"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+<div class="f"><label for="cf-property">Property</label><input id="cf-property" name="property" autocomplete="organization"></div>
+<div class="f"><label for="cf-topic">I am asking about</label><select id="cf-topic" name="topic"><option>Property assessment</option><option>AI tools</option><option>Something else</option></select></div>
+<div class="f wide"><label for="cf-message">Message</label><textarea id="cf-message" name="message" rows="5" required></textarea></div>
+<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="ts" value="">
+<div class="f wide foot"><button class="btn send" type="submit">Send message</button><p id="cf-status" role="status" aria-live="polite"></p></div>
+</form>
 </div></section>
 </main>
 <footer class="site"><div class="wrap"><span>&copy; 2026 North60 Hospitality</span><span><a href="/assessment.html">Assessment</a> &nbsp;&middot;&nbsp; <a href="/ai-tools.html">AI tools</a> &nbsp;&middot;&nbsp; <a href="/sample-report.html">Sample report</a></span></div></footer>
@@ -79,6 +90,25 @@
   var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
   if(b){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
     n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false')}})}
+  var f=document.getElementById('contact-form');
+  if(f){
+    f.elements.ts.value=Date.now();
+    var st=document.getElementById('cf-status'),btn=f.querySelector('button');
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      st.className='';
+      if(!f.checkValidity()){st.textContent='Please enter your name, a valid email and a message.';st.className='err';return}
+      btn.disabled=true;st.textContent='Sending...';
+      fetch('https://north60consulting.com/api/hospitality-contact',{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})
+        .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+        .then(function(x){
+          if(x.ok){f.reset();f.elements.ts.value=Date.now();st.textContent='Thank you. We will reply by email.';st.className='ok'}
+          else{st.textContent=x.j.error||'Your message could not be sent. Please email hello@north60hospitality.com.';st.className='err'}
+        })
+        .catch(function(){st.textContent='Your message could not be sent. Please email hello@north60hospitality.com.';st.className='err'})
+        .then(function(){btn.disabled=false});
+    });
+  }
   var rows=document.querySelectorAll('.log li');
   if(rows.length){
     var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
